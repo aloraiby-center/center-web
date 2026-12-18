@@ -1,0 +1,29 @@
+/* صفحات الظهور في محركات البحث — نفس هوية السنتر: كحلي وذهبي وأبيض */
+:root { --navy: #0a2342; --navy2: #12325c; --gold: #c8a24a; --gold-l: #f0d79b; --ink: #24313f; --line: #e3e9f1; --muted: #5c6b80; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f6f8fb; color: var(--ink); font-family: 'Cairo', 'Segoe UI', Tahoma, system-ui, sans-serif; line-height: 1.85; font-size: 16px; }
+a { color: var(--navy); }
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 16px; }
+.top { background: linear-gradient(160deg, var(--navy2), var(--navy)); color: #fff; padding: 22px 0 26px; }
+.top__brand { display: flex; align-items: center; gap: 10px; color: var(--gold-l); font-weight: 800; font-size: 17px; text-decoration: none; }
+.top__tag { color: rgba(255,255,255,.72); font-size: 13px; margin: 2px 0 0; }
+.top h1 { color: #fff; font-size: 26px; line-height: 1.5; margin: 14px 0 8px; }
+.top p { color: rgba(255,255,255,.85); margin: 0; font-size: 15px; }
+.crumb { font-size: 13px; color: rgba(255,255,255,.7); margin: 0 0 10px; }
+.crumb a { color: var(--gold-l); text-decoration: none; }
+main { padding: 22px 0 8px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin: 0 0 16px; }
+h2 { font-size: 19px; color: var(--navy); margin: 4px 0 10px; }
+h3 { font-size: 16px; color: var(--navy); margin: 14px 0 6px; }
+p, li { font-size: 15px; }
+ul, ol { padding-inline-start: 22px; margin: 8px 0; }
+.cta { display: inline-block; background: linear-gradient(180deg, #e2c074, var(--gold)); color: #24170a; font-weight: 800; text-decoration: none; padding: 12px 22px; border-radius: 12px; font-size: 15px; }
+.cta--ghost { background: #fff; border: 1px solid var(--navy); color: var(--navy); }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.faq details { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin: 0 0 10px; background: #fbfcfe; }
+.faq summary { font-weight: 700; color: var(--navy); cursor: pointer; }
+.faq p { margin: 8px 0 0; }
+.note { font-size: 13.5px; color: var(--muted); }
+footer { border-top: 1px solid var(--line); margin-top: 18px; padding: 18px 0 30px; font-size: 13.5px; color: var(--muted); }
+footer a { color: var(--navy); }
+@media (min-width: 760px) { .top h1 { font-size: 32px; } body { font-size: 17px; } }

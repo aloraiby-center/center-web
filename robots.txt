@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aloraiby-center.github.io/center-web/sitemap.xml
