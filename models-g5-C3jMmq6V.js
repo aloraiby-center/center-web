@@ -1,0 +1,1 @@
+const o="علوم",s=["الأول","الثاني","الثالث","الرابع","الخامس","السادس","السابع","الثامن","التاسع","العاشر"],c=s.slice(0,5).map((t,e)=>({id:`p5-model-${e+1}`,number:e+1,title:`النموذج ${t}`,subject:o,note:"الحل بالفيديو سؤال سؤال — بيتنشر على قناة العريبي وبيتحط هنا أول ما ينزل.",quizCount:20,paper:`/center-web/docs/g5-model-${e+1}-questions.pdf`}));export{o as G,c as M};
