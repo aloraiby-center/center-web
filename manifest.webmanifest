@@ -1,17 +1,30 @@
 {
+  "id": "/center-web/",
   "name": "سنتر العريبي التعليمي",
   "short_name": "سنتر العريبي",
-  "description": "منصة سنتر العريبي التعليمي: كل المواد، شرح وأسئلة واختبارات لكل درس.",
+  "description": "منصة سنتر العريبي التعليمي: شرح وأسئلة واختبارات ومحاكاة لكل درس، وبتفتح من غير نت بعد أول زيارة.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": ".",
-  "display": "standalone",
   "scope": ".",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait",
   "background_color": "#0a2342",
   "theme_color": "#0a2342",
+  "categories": ["education", "productivity"],
   "icons": [
-    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    {
+      "src": "./screenshots/home-390.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "الصفحة الرئيسية على الموبايل"
+    }
   ]
 }

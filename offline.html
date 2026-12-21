@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>مفيش نت — سنتر العريبي التعليمي</title>
+    <meta name="theme-color" content="#0a2342" />
+    <meta name="robots" content="noindex" />
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+        font-family: "Cairo", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+        background: radial-gradient(circle at 50% 28%, #12325c 0%, #0a2342 70%);
+        color: #eaf0f8; text-align: center;
+      }
+      .box { max-width: 420px; display: grid; gap: 14px; justify-items: center; }
+      .icon { width: 84px; height: 84px; border-radius: 22px; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+      h1 { margin: 6px 0 0; font-size: 22px; color: #f0d79b; }
+      p { margin: 0; font-size: 14.5px; line-height: 1.9; color: rgba(255,255,255,.78); }
+      .btn {
+        margin-top: 8px; display: inline-block; padding: 14px 26px; border-radius: 999px;
+        background: #f0d79b; color: #0a2342; font-weight: 800; font-size: 15px;
+        text-decoration: none; border: 0; cursor: pointer; font-family: inherit;
+        min-height: 48px;
+      }
+      .hint { font-size: 12.5px; color: rgba(255,255,255,.55); }
+      .brand { font-size: 12.5px; color: rgba(240,215,155,.75); letter-spacing: .02em; }
+    </style>
+  </head>
+  <body>
+    <div class="box">
+      <img class="icon" src="./icon-192.png" alt="" />
+      <h1>مفيش اتصال بالنت</h1>
+      <p>الصفحة دي محتاجة نت أول مرة تفتحها. لو كنت فتحت المنصة قبل كده، الصفحات اللي زرتها بتفتح عادي من غير نت.</p>
+      <button class="btn" type="button" onclick="location.reload()">جرّب تاني</button>
+      <p class="hint">اتأكد إن بيانات الموبايل أو الواي فاي شغالة، وبعدين دوس «جرّب تاني».</p>
+      <p class="brand">سنتر العريبي التعليمي — علمٌ يُبنى... وأثرٌ يبقى</p>
+    </div>
+    <script>
+      window.addEventListener('online', function () { location.reload(); });
+    </script>
+  </body>
+</html>
