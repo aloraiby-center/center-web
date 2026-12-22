@@ -10,7 +10,7 @@
 importScripts('./push-sw.js');
 
 const SHELL = 'oraiby-shell-v2';
-const RUNTIME = 'oraiby-runtime-v2';
+const RUNTIME = 'oraiby-runtime-v3';
 const PRECACHE = [
     './offline.html',
     './manifest.webmanifest',
