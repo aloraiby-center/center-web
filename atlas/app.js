@@ -236,7 +236,15 @@ function select(id) {
   $('cardEn').textContent = meta.en;
   $('cardDesc').textContent = meta.desc;
   $('cardSystem').textContent = systemAr(meta.system);
-  $('cardLesson').href = meta.lesson || 'https://aloraiby-center.github.io/center-web/';
+  const les = lessonFor(meta);
+  const lessonA = $('cardLesson');
+  if (les) {
+    lessonA.href = CENTER + '#/lesson/' + les.slug;
+    lessonA.textContent = 'شرح الدرس: ' + les.ar + ' ←';
+    lessonA.hidden = false;
+  } else {
+    lessonA.hidden = true;
+  }
   $('card').hidden = false;
   needsRender = true;
   hideHint();
@@ -251,6 +259,19 @@ function meshOf(id) {
   return null;
 }
 const systemAr = (sid) => (catalog.systems.find((s) => s.id === sid) || {}).ar || '';
+
+/* ------------------------------------------------------------------ *
+ *  دروس المنصة — الصيغة الحقيقية: #/lesson/<slug> (اتأكدت من الموقع)
+ * ------------------------------------------------------------------ */
+const CENTER = 'https://aloraiby-center.github.io/center-web/';
+const LESSONS = {
+  'body-system': { slug: 'body-system', ar: 'الجسم كنظام' },
+  'food-chemistry': { slug: 'food-chemistry', ar: 'كيمياء التغذية' },
+  microbes: { slug: 'microbes', ar: 'الميكروبات' },
+};
+// الجهاز اللي بيشرحه درس معيّن؛ وأي عضو تاني بيروح لدرس «الجسم كنظام»
+const SYSTEM_LESSON = { digestive: 'food-chemistry', immune: 'microbes' };
+const lessonFor = (meta) => LESSONS[SYSTEM_LESSON[meta.system] || 'body-system'] || null;
 
 /* ------------------------------ systems UI ------------------------- */
 function buildChips() {
@@ -599,6 +620,8 @@ function loop() {
 
   window.__ready = true;
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
+      .then((reg) => { reg.update().catch(() => {}); })
+      .catch(() => {});
   }
 })();
