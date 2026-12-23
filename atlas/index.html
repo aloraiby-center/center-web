@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#0d1522">
+<title>أطلس الجسم — سنتر العريبي</title>
+<meta name="description" content="أطلس تشريح تفاعلي ثلاثي الأبعاد بالعربي: تدوير الجسم، اختيار أي عضو، وشرح مبسّط لكل جزء. من سنتر العريبي التعليمي.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="6" r="4"/><path d="M16 11v9M16 20l-4 7M16 20l4 7M8 14h16"/></svg>
+    <div>
+      <h1>أطلس الجسم</h1>
+      <p>سنتر العريبي</p>
+    </div>
+  </div>
+  <div class="tools">
+    <button id="btnSearch" class="iconbtn" aria-label="ابحث عن عضو">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    </button>
+    <button id="btnLabels" class="iconbtn" aria-label="الأسماء" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/></svg>
+    </button>
+  </div>
+</header>
+
+<div id="searchWrap" class="searchwrap" hidden>
+  <input id="search" type="search" inputmode="search" autocomplete="off" placeholder="اكتب اسم العضو بالعربي أو الإنجليزي…" aria-label="بحث">
+  <button id="searchClose" class="ghostbtn" aria-label="إغلاق البحث">×</button>
+  <ul id="results" class="results"></ul>
+</div>
+
+<main id="stage">
+  <canvas id="gl"></canvas>
+  <div id="labels" class="labels"></div>
+  <div id="hint" class="hint">اسحب لتدوير الجسم · قرّب بإصبعين · دوس على أي عضو</div>
+  <div id="loading" class="loading" hidden><span></span> بجهّز النموذج…</div>
+
+  <div id="card" class="card" hidden>
+    <button id="cardClose" class="cardclose" aria-label="إغلاق">×</button>
+    <h2 id="cardAr"></h2>
+    <p id="cardEn" class="en"></p>
+    <p id="cardDesc"></p>
+    <div class="cardfoot">
+      <span id="cardSystem" class="tag"></span>
+      <a id="cardLesson" class="lesson" href="https://aloraiby-center.github.io/center-web/" target="_blank" rel="noopener">درس مرتبط ←</a>
+    </div>
+  </div>
+</main>
+
+<nav class="dock" aria-label="أجهزة الجسم">
+  <div class="chips" id="chips"></div>
+  <div class="dockrow">
+    <label class="explode">
+      <span>تفكيك</span>
+      <input id="explode" type="range" min="0" max="100" value="0" aria-label="تفكيك الأعضاء">
+    </label>
+    <button id="btnXray" class="pill" aria-pressed="false">شفافية</button>
+    <button id="btnReset" class="pill">إعادة الضبط</button>
+  </div>
+</nav>
+
+<footer class="credit">
+  النماذج من <a href="https://lifesciencedb.jp/bp3d/" target="_blank" rel="noopener">BodyParts3D</a>،
+  © The Database Center for Life Science، بترخيص CC BY 4.0.
+  <span class="sep">·</span> للتعليم والشرح، مش للتشخيص.
+</footer>
+
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
