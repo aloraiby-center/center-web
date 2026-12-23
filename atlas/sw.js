@@ -1,7 +1,7 @@
-const CACHE = 'atlas-v1';
+const CACHE = 'atlas-v2';
 const SHELL = [
   './', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'icon.svg',
-  'vendor/three.module.min.js', 'data/catalog.json',
+  'vendor/three.module.min.js', 'data/catalog.json', 'data/quiz.json',
   'models/skeleton.bin', 'models/circulatory.bin', 'models/respiratory.bin', 'models/digestive.bin'
 ];
 self.addEventListener('install', (e) => {

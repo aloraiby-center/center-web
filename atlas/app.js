@@ -434,6 +434,100 @@ function focusOn(s) {
   applyCamera();
 }
 
+
+/* ------------------------------ quiz ------------------------------- */
+let quizData = null;
+const Q = { system: null, list: [], i: 0, score: 0 };
+
+async function openQuiz() {
+  $('quiz').hidden = false;
+  $('quizPick').hidden = false;
+  $('quizPlay').hidden = true;
+  $('quizEnd').hidden = true;
+  $('quizTitle').textContent = 'اختبر نفسي — اختار جهاز';
+  if (!quizData) {
+    try { quizData = await (await fetch('data/quiz.json')).json(); }
+    catch (e) { quizData = {}; }
+  }
+  const pick = $('quizPick');
+  pick.innerHTML = '';
+  catalog.systems.forEach((sys) => {
+    if (!quizData[sys.id]) return;
+    const b = document.createElement('button');
+    b.textContent = sys.ar;
+    b.addEventListener('click', () => startQuiz(sys.id));
+    pick.appendChild(b);
+  });
+}
+
+function startQuiz(systemId) {
+  Q.system = systemId;
+  Q.list = (quizData[systemId] || []).slice();
+  Q.i = 0; Q.score = 0;
+  $('quizPick').hidden = true;
+  $('quizEnd').hidden = true;
+  $('quizPlay').hidden = false;
+  $('quizTitle').textContent = systemAr(systemId);
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = Q.list[Q.i];
+  $('quizProg').textContent = `سؤال ${Q.i + 1} من ${Q.list.length}`;
+  $('quizScore').textContent = `صح ${Q.score}`;
+  $('quizQ').textContent = q.q;
+  $('quizWhy').hidden = true;
+  $('quizNext').hidden = true;
+  const opts = $('quizOpts');
+  opts.innerHTML = '';
+  q.o.forEach((text, idx) => {
+    const b = document.createElement('button');
+    b.textContent = text;
+    b.addEventListener('click', () => answer(idx, b));
+    opts.appendChild(b);
+  });
+}
+
+function answer(idx, btn) {
+  const q = Q.list[Q.i];
+  const btns = [...$('quizOpts').children];
+  btns.forEach((b) => { b.disabled = true; });
+  if (idx === q.a) {
+    btn.classList.add('ok');
+    Q.score++;
+  } else {
+    btn.classList.add('no');
+    btns[q.a].classList.add('ok');
+  }
+  $('quizScore').textContent = `صح ${Q.score}`;
+  $('quizWhy').textContent = q.why;
+  $('quizWhy').hidden = false;
+  const next = $('quizNext');
+  next.hidden = false;
+  next.textContent = Q.i === Q.list.length - 1 ? 'شوف النتيجة ←' : 'اللي بعده ←';
+}
+
+function nextQuestion() {
+  if (Q.i < Q.list.length - 1) {
+    Q.i++;
+    renderQuestion();
+  } else {
+    $('quizPlay').hidden = true;
+    $('quizEnd').hidden = false;
+    const total = Q.list.length;
+    const pct = Math.round((Q.score / total) * 100);
+    let line = pct === 100 ? 'ممتاز! جاوبت كل حاجة صح.' :
+               pct >= 60 ? 'كويس. راجع اللي غلطت فيه وارجع للأطلس.' :
+               'محتاج مراجعة. افتح الجهاز في الأطلس واقرا الكارت بتاع كل عضو.';
+    $('quizResult').textContent = `نتيجتك ${Q.score} من ${total} (${pct}%). ${line}`;
+  }
+}
+
+$('btnQuiz').addEventListener('click', openQuiz);
+$('quizClose').addEventListener('click', () => { $('quiz').hidden = true; });
+$('quizNext').addEventListener('click', nextQuestion);
+$('quizAgain').addEventListener('click', openQuiz);
+
 /* ------------------------------ loading UI ------------------------- */
 function showLoading(on) { $('loading').hidden = !on; }
 let hintTimer = setTimeout(() => $('hint').classList.add('gone'), 7000);

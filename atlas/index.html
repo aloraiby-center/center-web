@@ -61,10 +61,32 @@
       <span>تفكيك</span>
       <input id="explode" type="range" min="0" max="100" value="0" aria-label="تفكيك الأعضاء">
     </label>
+    <button id="btnQuiz" class="pill quizbtn">اختبر نفسي</button>
     <button id="btnXray" class="pill" aria-pressed="false">شفافية</button>
     <button id="btnReset" class="pill">إعادة الضبط</button>
   </div>
 </nav>
+
+<section id="quiz" class="quiz" hidden>
+  <div class="quizbox">
+    <header class="quizhead">
+      <h2 id="quizTitle">اختبر نفسي</h2>
+      <button id="quizClose" class="cardclose" aria-label="إغلاق">×</button>
+    </header>
+    <div id="quizPick" class="quizpick"></div>
+    <div id="quizPlay" hidden>
+      <div class="quizbar"><span id="quizProg"></span><span id="quizScore"></span></div>
+      <p id="quizQ" class="quizq"></p>
+      <div id="quizOpts" class="quizopts"></div>
+      <p id="quizWhy" class="quizwhy" hidden></p>
+      <button id="quizNext" class="pill nextbtn" hidden>اللي بعده ←</button>
+    </div>
+    <div id="quizEnd" hidden>
+      <p id="quizResult" class="quizresult"></p>
+      <button id="quizAgain" class="pill nextbtn">جرّب جهاز تاني</button>
+    </div>
+  </div>
+</section>
 
 <footer class="credit">
   النماذج من <a href="https://lifesciencedb.jp/bp3d/" target="_blank" rel="noopener">BodyParts3D</a>،
