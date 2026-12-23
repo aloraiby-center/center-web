@@ -107,12 +107,19 @@
             prev = a;
           });
         }
-        function add() {
-          var panel = document.querySelector('.c-nav__panel--full');
-          addOne('.c-nav__panel--full', 'c-nav__item', 'a.c-nav__item[href="#/grades"]');
-          // على الشاشات الكبيرة القائمة المطوية مش ظاهرة، فبنحط البندين في الشريط العلوي نفسه
-          if (!visible(panel)) addOne('.c-nav', 'c-nav__link', 'a.c-nav__link[href="#/grades"]');
+        function sync() {
+          // لو القائمة المطوية ظاهرة (موبايل) نخفي نسخة الشريط العلوي، والعكس
+          var panelLink = document.querySelector('.c-nav__panel--full a.c-nav__item');
+          var showTop = !visible(panelLink);
+          var tops = document.querySelectorAll('.c-nav a[data-atlas]');
+          for (var i = 0; i < tops.length; i += 1) tops[i].style.display = showTop ? '' : 'none';
         }
+        function add() {
+          addOne('.c-nav__panel--full', 'c-nav__item', 'a.c-nav__item[href="#/grades"]');
+          addOne('.c-nav', 'c-nav__link', 'a.c-nav__link[href="#/grades"]');
+          sync();
+        }
+        window.addEventListener('resize', sync);
         add();
         setTimeout(add, 800);
         setTimeout(add, 2500);
