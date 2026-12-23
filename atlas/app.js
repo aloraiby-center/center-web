@@ -236,6 +236,19 @@ function select(id) {
   $('cardEn').textContent = meta.en;
   $('cardDesc').textContent = meta.desc;
   $('cardSystem').textContent = systemAr(meta.system);
+  let dis = document.getElementById('cardDiseases');
+  if (!dis) {
+    dis = document.createElement('p');
+    dis.id = 'cardDiseases';
+    dis.style.cssText = 'font-size:13px;line-height:1.6;color:#dbe6f2;border:1px dashed var(--line);border-radius:11px;padding:8px 11px;margin-top:8px';
+    $('cardDesc').insertAdjacentElement('afterend', dis);
+  }
+  if (meta.diseases) {
+    dis.innerHTML = '<b style="color:#ff9c8a">أمراض شائعة: </b>' + meta.diseases;
+    dis.hidden = false;
+  } else {
+    dis.hidden = true;
+  }
   cardThumb(meta);
   const les = lessonFor(meta);
   const lessonA = $('cardLesson');
@@ -264,7 +277,7 @@ const systemAr = (sid) => (catalog.systems.find((s) => s.id === sid) || {}).ar |
 /* ------------------------------------------------------------------ *
  *  صور الأعضاء: شيت صور واحد (اتعمل من نفس الموديلات) بيتقص بالموضع
  * ------------------------------------------------------------------ */
-const THUMB = { cols: 7, rows: 6, url: 'img/organs.webp' };
+const THUMB = { cols: 8, rows: 7, url: 'img/organs.webp' };
 const thumbIndex = new Map();
 
 function ensureThumbStyles() {
@@ -273,11 +286,11 @@ function ensureThumbStyles() {
   st.id = 'thumbStyle';
   st.textContent = [
     '.cardthumb{position:absolute;top:48px;left:14px;width:96px;height:96px;border-radius:16px;',
-    'background:#0e1926 center/700% 600% no-repeat;border:1px solid var(--line);',
+    'background:#0e1926 center/' + (THUMB.cols * 100) + '% ' + (THUMB.rows * 100) + '% no-repeat;border:1px solid var(--line);',
     'background-image:url(' + THUMB.url + ')}',
     '#cardAr,#cardEn,#cardDesc{padding-left:108px}',
     '.allquiz{background:var(--accent)!important;color:#07231a!important;font-weight:800}',
-    '.rthumb{width:34px;height:34px;border-radius:9px;flex:none;background:#0e1926 center/700% 600% no-repeat;',
+    '.rthumb{width:34px;height:34px;border-radius:9px;flex:none;background:#0e1926 center/' + (THUMB.cols * 100) + '% ' + (THUMB.rows * 100) + '% no-repeat;',
     'border:1px solid var(--line);background-image:url(' + THUMB.url + ')}',
   ].join('');
   document.head.appendChild(st);
@@ -518,6 +531,11 @@ async function openQuiz() {
   }
   const pick = $('quizPick');
   pick.innerHTML = '';
+  const study = document.createElement('button');
+  study.textContent = 'اختبرني على ١٠ أعضاء (بالصور)';
+  study.className = 'allquiz';
+  study.addEventListener('click', startStudy);
+  pick.appendChild(study);
   const all = document.createElement('button');
   all.textContent = 'شامل — من كل الأجهزة';
   all.className = 'allquiz';
@@ -541,6 +559,28 @@ function shuffle(list) {
   return a;
 }
 
+function startStudy() {
+  const pool = shuffle(catalog.structures).slice(0, 10);
+  Q.system = '__study';
+  Q.list = pool.map((s) => {
+    const others = shuffle(catalog.structures.filter((x) => x.id !== s.id)).slice(0, 3);
+    const opts = shuffle([s, ...others]);
+    return {
+      q: 'العضو اللي في الصورة اسمه إيه؟',
+      img: thumbIndex.get(s.id),
+      o: opts.map((x) => x.ar),
+      a: opts.findIndex((x) => x.id === s.id),
+      why: s.ar + ' — ' + systemAr(s.system) + '. ' + (s.desc || ''),
+    };
+  });
+  Q.i = 0; Q.score = 0;
+  $('quizPick').hidden = true;
+  $('quizEnd').hidden = true;
+  $('quizPlay').hidden = false;
+  $('quizTitle').textContent = 'اختبرني على ١٠ أعضاء';
+  renderQuestion();
+}
+
 function startQuiz(systemId) {
   Q.system = systemId;
   if (systemId === '__all') {
@@ -562,6 +602,16 @@ function renderQuestion() {
   const q = Q.list[Q.i];
   $('quizProg').textContent = `سؤال ${Q.i + 1} من ${Q.list.length}`;
   $('quizScore').textContent = `صح ${Q.score}`;
+  let qimg = document.getElementById('quizImg');
+  if (!qimg) {
+    qimg = document.createElement('div');
+    qimg.id = 'quizImg';
+    qimg.style.cssText = 'width:230px;height:230px;margin:0 auto 12px;border-radius:14px;border:1px solid var(--line);background:#0e1926 center/' +
+      (THUMB.cols * 100) + '% ' + (THUMB.rows * 100) + '% no-repeat;background-image:url(' + THUMB.url + ')';
+    $('quizQ').insertAdjacentElement('beforebegin', qimg);
+  }
+  if (q.img === undefined) { qimg.hidden = true; }
+  else { qimg.hidden = false; thumbPos(qimg, q.img); }
   $('quizQ').textContent = q.q;
   $('quizWhy').hidden = true;
   $('quizNext').hidden = true;
@@ -609,7 +659,19 @@ function nextQuestion() {
     let line = pct === 100 ? 'ممتاز! جاوبت كل حاجة صح.' :
                pct >= 60 ? 'كويس. راجع اللي غلطت فيه وارجع للأطلس.' :
                'محتاج مراجعة. افتح الجهاز في الأطلس واقرا الكارت بتاع كل عضو.';
-    $('quizResult').textContent = `نتيجتك ${Q.score} من ${total} (${pct}%). ${line}`;
+    let bestLine = '';
+    if (Q.system === '__study') {
+      try {
+        const best = Number(localStorage.getItem('atlasStudyBest') || 0);
+        if (Q.score > best) {
+          localStorage.setItem('atlasStudyBest', String(Q.score));
+          bestLine = ' · أحسن نتيجة ليك لحد دلوقتي: ' + Q.score + '/10';
+        } else {
+          bestLine = ' · أحسن نتيجة ليك: ' + best + '/10';
+        }
+      } catch (e) {}
+    }
+    $('quizResult').textContent = `نتيجتك ${Q.score} من ${total} (${pct}%). ${line}${bestLine}`;
   }
 }
 
