@@ -91,6 +91,9 @@
           if (ref && ref.parentNode === host) host.insertBefore(node, ref.nextSibling);
           else host.appendChild(node);
         }
+        function visible(el) {
+          return !!(el && (el.offsetWidth || el.offsetHeight || el.getClientRects().length));
+        }
         function addOne(sel, cls, anchorSel) {
           var host = document.querySelector(sel);
           if (!host) return;
@@ -105,7 +108,10 @@
           });
         }
         function add() {
+          var panel = document.querySelector('.c-nav__panel--full');
           addOne('.c-nav__panel--full', 'c-nav__item', 'a.c-nav__item[href="#/grades"]');
+          // على الشاشات الكبيرة القائمة المطوية مش ظاهرة، فبنحط البندين في الشريط العلوي نفسه
+          if (!visible(panel)) addOne('.c-nav', 'c-nav__link', 'a.c-nav__link[href="#/grades"]');
         }
         add();
         setTimeout(add, 800);
