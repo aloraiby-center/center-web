@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1522">
+<title>كيمياء العريبي — أطلس الكيمياء التفاعلي</title>
+<meta name="description" content="كيمياء العريبي: الجدول الدوري تفاعلي بالعربي مع كل عنصر وخصائصه، ومكتبة تفاعلات كيميائية بالمعادلات والملاحظات، واختبار سريع. من سنتر العريبي التعليمي.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{
+  --bg:#0d1522; --bg2:#16202f; --panel:#182434; --panel2:#1f2d40;
+  --ink:#eaf0f7; --ink2:#9fb0c4; --line:#2a3a50;
+  --accent:#f2b544; --accent2:#a8761f;
+  --shadow:0 10px 30px rgba(0,0,0,.45);
+  --cw:44px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none !important}
+html,body{margin:0}
+body{
+  background:radial-gradient(120% 90% at 50% 0%,#1b2a3d 0%,#0d1522 55%,#080f18 100%);
+  background-attachment:fixed;
+  color:var(--ink);
+  font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Geeza Pro",system-ui,-apple-system,sans-serif;
+  min-height:100vh;overscroll-behavior-y:none;
+}
+h1,h2,h3,p{margin:0}
+button{font-family:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+
+/* top bar */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:10px 14px 8px;padding-top:calc(10px + env(safe-area-inset-top,0px));
+  position:sticky;top:0;z-index:9;background:linear-gradient(#0d1522fa,#0d1522e0 70%,#0d152200);
+  backdrop-filter:blur(6px);
+}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.logo{width:26px;height:26px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;flex:none}
+.brand h1{font-size:17px;font-weight:700;line-height:1.1}
+.brand p{font-size:11px;color:var(--ink2);margin-top:2px}
+.tools{display:flex;gap:8px}
+.iconbtn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;padding:0}
+.iconbtn svg{width:19px;height:19px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+
+/* tabs */
+.tabs{display:flex;gap:6px;padding:4px 14px 10px;position:sticky;top:56px;z-index:8;background:linear-gradient(#0d1522f2,#0d1522d0 80%,#0d152200)}
+.tabs button{
+  flex:1;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--panel);
+  font-size:13px;font-weight:600;color:var(--ink2);transition:.15s;padding:0 6px;
+}
+.tabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#241a05}
+
+/* search */
+.searchwrap{padding:0 14px 8px;display:flex;gap:8px;align-items:center;position:relative;z-index:10}
+#search{flex:1;min-width:0;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:0 14px;font-size:15px;font-family:inherit}
+#search::placeholder{color:#7b8ea6}
+.ghostbtn{width:42px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-size:20px;line-height:1}
+.results{position:absolute;top:52px;left:14px;right:14px;margin:0;padding:6px;list-style:none;background:var(--panel2);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);max-height:52vh;overflow:auto}
+.results li{padding:10px 12px;border-radius:10px;font-size:14px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.results li:active{background:#26364c}
+.results .sym{font-weight:700;color:var(--accent);font-size:13px}
+.results .empty{color:var(--ink2);font-size:13px;justify-content:center}
+
+main{padding:0 14px calc(24px + env(safe-area-inset-bottom,0px))}
+
+/* legend */
+.legend{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 10px}
+.legend span{font-size:11px;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:4px 9px;display:flex;align-items:center;gap:5px}
+.legend i{width:9px;height:9px;border-radius:3px;display:inline-block}
+
+/* periodic table */
+.ptwrap{overflow-x:auto;overflow-y:hidden;padding-bottom:8px;-webkit-overflow-scrolling:touch;direction:ltr}
+.pt{display:grid;grid-template-columns:repeat(18,var(--cw));grid-auto-rows:var(--cw);gap:4px;width:max-content;direction:ltr}
+.el{
+  border:1px solid var(--line);border-radius:9px;background:var(--panel);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  padding:2px 0;line-height:1;transition:.12s;overflow:hidden;
+}
+.el:active{transform:scale(.94)}
+.el b{font-size:15px;font-weight:700}
+.el em{font-size:9px;font-style:normal;color:var(--ink2);direction:rtl;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
+.el u{font-size:8px;text-decoration:none;color:#8fa2b8;position:absolute;margin:-16px 0 0 0;transform:translateX(-16px)}
+.el .num{font-size:8px;color:#8fa2b8;align-self:flex-start;padding-left:4px;margin-top:-2px}
+.el[data-sel="1"]{outline:2px solid var(--accent);outline-offset:1px}
+.el.grp{background:transparent;border-style:dashed;color:var(--ink2);font-size:10px;justify-content:center;text-align:center}
+.el.grp b{font-size:11px;color:var(--ink2)}
+.el[data-cat="alkali"]{background:#3a1f22;border-color:#7b3a3f}
+.el[data-cat="alkaline"]{background:#3a2a18;border-color:#7d5525}
+.el[data-cat="transition"]{background:#1c2a3d;border-color:#33506f}
+.el[data-cat="post"]{background:#1d2c33;border-color:#2f5763}
+.el[data-cat="metalloid"]{background:#1e3327;border-color:#356b48}
+.el[data-cat="nonmetal"]{background:#17352f;border-color:#2b6f5f}
+.el[data-cat="noble"]{background:#2a2340;border-color:#544a80}
+.el[data-cat="lanthanide"]{background:#331f2c;border-color:#6e3a56}
+.el[data-cat="actinide"]{background:#331f22;border-color:#703f43}
+.el[data-cat="unknown"]{background:#212a35;border-color:#3a4756}
+.hintline{font-size:12px;color:var(--ink2);padding:6px 0 0}
+
+/* reactions */
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 10px}
+.chip{flex:none;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 12px;font-size:12.5px;color:var(--ink2)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#241a05;font-weight:700}
+.rx{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-bottom:10px}
+.rx h3{font-size:15px;font-weight:700;margin-bottom:6px}
+.rx .tag{font-size:10.5px;color:#241a05;background:var(--accent);border-radius:999px;padding:2px 8px;display:inline-block;margin-bottom:8px;font-weight:700}
+.eq{direction:ltr;text-align:center;font-size:15px;font-weight:700;background:#0e1926;border:1px solid var(--line);border-radius:11px;padding:11px 8px;margin:6px 0 9px;overflow-x:auto;white-space:nowrap;letter-spacing:.3px}
+.eq sub{font-size:10px}
+.rx p{font-size:13px;color:var(--ink2);line-height:1.65}
+.rx p b{color:var(--ink)}
+.rx .cond{font-size:12px;color:var(--accent);margin:2px 0 7px}
+.rx a{display:inline-block;margin-top:9px;font-size:12.5px;color:var(--accent);text-decoration:none;border-bottom:1px dashed #a8761f}
+
+/* card */
+.card{
+  position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));
+  background:linear-gradient(#1d2b3d,#16212f);border:1px solid var(--line);border-radius:18px;
+  padding:16px 16px 14px;box-shadow:var(--shadow);z-index:20;max-height:76vh;overflow:auto;
+}
+.card .x{position:absolute;top:8px;left:10px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#0e1926;font-size:17px;line-height:1}
+.card .head{display:flex;align-items:flex-start;gap:12px;margin-bottom:8px}
+.card .symbox{width:60px;height:60px;border-radius:14px;display:grid;place-items:center;font-size:26px;font-weight:800;border:1px solid var(--line);flex:none}
+.card h2{font-size:20px;font-weight:800}
+.card .en{font-size:12px;color:var(--ink2);direction:ltr;margin-top:3px}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;margin:10px 0 0;font-size:13px}
+.card dt{color:var(--ink2)}
+.card dd{margin:0;font-weight:600}
+.card .use{font-size:13px;line-height:1.7;color:var(--ink);background:#0e1926;border:1px solid var(--line);border-radius:11px;padding:9px 11px;margin-top:10px}
+.card .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
+.card .foot .tag{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--ink2)}
+.card .foot a{font-size:12.5px;color:var(--accent);text-decoration:none}
+
+/* quiz */
+.quiz{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px}
+.quiz .q{font-size:15px;font-weight:700;line-height:1.6;margin-bottom:12px}
+.opt{display:block;width:100%;text-align:right;border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:11px 13px;font-size:14px;margin-bottom:8px}
+.opt[data-state="right"]{background:#14402f;border-color:#2f8f63}
+.opt[data-state="wrong"]{background:#43211f;border-color:#8f4038}
+.quiz .fb{font-size:13px;color:var(--ink2);line-height:1.7;margin-top:6px}
+.quiz .bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:12.5px;color:var(--ink2)}
+.next{margin-top:10px;width:100%;height:42px;border-radius:12px;border:0;background:var(--accent);color:#241a05;font-weight:800;font-size:14px}
+.score{text-align:center;padding:18px 6px}
+.score b{font-size:34px;display:block;color:var(--accent);margin-bottom:6px}
+footer{padding:16px 14px calc(20px + env(safe-area-inset-bottom,0px));font-size:11px;color:#71849a;line-height:1.8;text-align:center}
+footer a{color:#93a6bd}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="9" r="4"/><circle cx="9" cy="22" r="4"/><circle cx="23" cy="22" r="4"/><path d="M13.5 12.5 11 18M18.5 12.5 21 18M13 22h6"/></svg>
+    <div>
+      <h1>كيمياء العريبي</h1>
+      <p>أطلس الكيمياء التفاعلي</p>
+    </div>
+  </div>
+  <div class="tools">
+    <button id="btnSearch" class="iconbtn" aria-label="ابحث عن عنصر">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    </button>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-view="table" aria-pressed="true">الجدول الدوري</button>
+  <button data-view="rx" aria-pressed="false">التفاعلات</button>
+  <button data-view="quiz" aria-pressed="false">اختبر نفسك</button>
+</nav>
+
+<div id="searchWrap" class="searchwrap" hidden>
+  <input id="search" type="search" inputmode="search" autocomplete="off" placeholder="اكتب اسم العنصر بالعربي أو الإنجليزي أو رمزه…" aria-label="بحث">
+  <button id="searchClose" class="ghostbtn" aria-label="إغلاق البحث">×</button>
+  <ul id="results" class="results" hidden></ul>
+</div>
+
+<main>
+  <section id="view-table">
+    <div class="legend" id="legend"></div>
+    <div class="ptwrap"><div class="pt" id="pt"></div></div>
+    <p class="hintline">دوس على أي عنصر تشوف بياناته · اسحب الجدول يمين وشمال</p>
+  </section>
+
+  <section id="view-rx" hidden>
+    <div class="chips" id="rxChips"></div>
+    <div id="rxList"></div>
+  </section>
+
+  <section id="view-quiz" hidden>
+    <div id="quizBox"></div>
+  </section>
+</main>
+
+<div id="card" class="card" hidden>
+  <button id="cardClose" class="x" aria-label="إغلاق">×</button>
+  <div class="head">
+    <div id="cardSym" class="symbox"></div>
+    <div>
+      <h2 id="cardAr"></h2>
+      <p id="cardEn" class="en"></p>
+    </div>
+  </div>
+  <dl>
+    <dt>العدد الذري</dt><dd id="cardNum"></dd>
+    <dt>الكتلة الذرية</dt><dd id="cardMass"></dd>
+    <dt>الحالة</dt><dd id="cardPhase"></dd>
+    <dt>التوزيع الإلكتروني</dt><dd id="cardCfg" dir="ltr" style="text-align:right"></dd>
+  </dl>
+  <p id="cardUse" class="use"></p>
+  <div class="foot">
+    <span id="cardCat" class="tag"></span>
+    <a id="cardLesson" href="https://aloraiby-center.github.io/center-web/#/lesson/periodic-table" target="_blank" rel="noopener">شرح الدرس ←</a>
+  </div>
+</div>
+
+<footer>
+  كيمياء العريبي — أطلس الكيمياء التفاعلي من سنتر العريبي التعليمي.<br>
+  الأرقام والكتل الذرية وفق القيم المعتمدة دوليًا · للتعليم والشرح، مش للاستخدام المعملي.<br>
+  <a href="https://aloraiby-center.github.io/center-web/">الرجوع للمنصة</a>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

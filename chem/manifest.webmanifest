@@ -1,0 +1,16 @@
+{
+  "name": "كيمياء العريبي — أطلس الكيمياء التفاعلي",
+  "short_name": "كيمياء العريبي",
+  "description": "الجدول الدوري تفاعلي بالعربي + مكتبة تفاعلات كيميائية + اختبار، من سنتر العريبي التعليمي",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0d1522",
+  "theme_color": "#0d1522",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
