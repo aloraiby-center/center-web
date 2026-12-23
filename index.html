@@ -73,21 +73,36 @@
     <div id="root"></div>
 
     <script>
-      /* قسم «أطلس الجسم» في نافبار المنصة — بيتضاف على عناصر النافبار نفسها بكلاساتها */
+      /* أقسام «العريبي» و«كيمياء العريبي» في نافبار المنصة — بتتضاف على عناصر النافبار نفسها بكلاساتها */
       (function () {
-        var ATLAS = '/center-web/atlas/';
-        function addOne(sel, cls, anchorSel) {
-          var host = document.querySelector(sel);
-          if (!host || host.querySelector('a[data-atlas].' + cls)) return;
+        var ITEMS = [
+          { key: 'body', href: '/center-web/atlas/', label: 'العريبي' },
+          { key: 'chem', href: '/center-web/chem/', label: 'كيمياء العريبي' }
+        ];
+        function make(cls, item) {
           var a = document.createElement('a');
           a.className = cls;
-          a.href = ATLAS;
-          a.textContent = 'أطلس الجسم';
-          a.setAttribute('data-atlas', '1');
+          a.href = item.href;
+          a.textContent = item.label;
+          a.setAttribute('data-atlas', item.key);
+          return a;
+        }
+        function after(host, node, ref) {
+          if (ref && ref.parentNode === host) host.insertBefore(node, ref.nextSibling);
+          else host.appendChild(node);
+        }
+        function addOne(sel, cls, anchorSel) {
+          var host = document.querySelector(sel);
+          if (!host) return;
           var anchor = anchorSel ? host.querySelector(anchorSel) : null;
-          if (anchor && anchor.parentNode === host) host.insertBefore(a, anchor.nextSibling);
-          else if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(a, anchor.nextSibling);
-          else host.appendChild(a);
+          var prev = anchor;
+          ITEMS.forEach(function (item) {
+            var existing = host.querySelector('a[data-atlas="' + item.key + '"].' + cls);
+            if (existing) { prev = existing; return; }
+            var a = make(cls, item);
+            after(host, a, prev);
+            prev = a;
+          });
         }
         function add() {
           addOne('.c-nav__panel--full', 'c-nav__item', 'a.c-nav__item[href="#/grades"]');
