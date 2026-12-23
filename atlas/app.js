@@ -236,6 +236,7 @@ function select(id) {
   $('cardEn').textContent = meta.en;
   $('cardDesc').textContent = meta.desc;
   $('cardSystem').textContent = systemAr(meta.system);
+  cardThumb(meta);
   const les = lessonFor(meta);
   const lessonA = $('cardLesson');
   if (les) {
@@ -259,6 +260,49 @@ function meshOf(id) {
   return null;
 }
 const systemAr = (sid) => (catalog.systems.find((s) => s.id === sid) || {}).ar || '';
+
+/* ------------------------------------------------------------------ *
+ *  صور الأعضاء: شيت صور واحد (اتعمل من نفس الموديلات) بيتقص بالموضع
+ * ------------------------------------------------------------------ */
+const THUMB = { cols: 7, rows: 6, url: 'img/organs.webp' };
+const thumbIndex = new Map();
+
+function ensureThumbStyles() {
+  if (document.getElementById('thumbStyle')) return;
+  const st = document.createElement('style');
+  st.id = 'thumbStyle';
+  st.textContent = [
+    '.cardthumb{position:absolute;top:48px;left:14px;width:96px;height:96px;border-radius:16px;',
+    'background:#0e1926 center/700% 600% no-repeat;border:1px solid var(--line);',
+    'background-image:url(' + THUMB.url + ')}',
+    '#cardAr,#cardEn,#cardDesc{padding-left:108px}',
+    '.allquiz{background:var(--accent)!important;color:#07231a!important;font-weight:800}',
+    '.rthumb{width:34px;height:34px;border-radius:9px;flex:none;background:#0e1926 center/700% 600% no-repeat;',
+    'border:1px solid var(--line);background-image:url(' + THUMB.url + ')}',
+  ].join('');
+  document.head.appendChild(st);
+}
+
+function thumbPos(el, i) {
+  const col = i % THUMB.cols;
+  const row = Math.floor(i / THUMB.cols);
+  el.style.backgroundPosition = ((col / (THUMB.cols - 1)) * 100).toFixed(2) + '% ' + ((row / (THUMB.rows - 1)) * 100).toFixed(2) + '%';
+}
+
+function cardThumb(meta) {
+  let t = document.getElementById('cardThumb');
+  if (!t) {
+    ensureThumbStyles();
+    t = document.createElement('div');
+    t.id = 'cardThumb';
+    t.className = 'cardthumb';
+    $('card').appendChild(t);
+  }
+  const i = thumbIndex.get(meta.id);
+  if (i === undefined) { t.hidden = true; return; }
+  t.hidden = false;
+  thumbPos(t, i);
+}
 
 /* ------------------------------------------------------------------ *
  *  دروس المنصة — الصيغة الحقيقية: #/lesson/<slug> (اتأكدت من الموقع)
@@ -406,6 +450,7 @@ const norm = (s) => (s || '')
   .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
   .replace(/[ؤئ]/g, 'ء').toLowerCase().trim();
 
+ensureThumbStyles();
 const searchInput = $('search');
 const resultsEl = $('results');
 
@@ -429,7 +474,8 @@ searchInput.addEventListener('input', () => {
   ).slice(0, 8);
   for (const s of hits) {
     const li = document.createElement('li');
-    li.innerHTML = `<b>${s.ar}</b><small>${s.en}</small>`;
+    li.innerHTML = '<span class="rthumb" aria-hidden="true"></span><b>' + s.ar + '</b><small>' + s.en + '</small>';
+    thumbPos(li.querySelector('.rthumb'), thumbIndex.get(s.id) || 0);
     li.addEventListener('click', async () => {
       $('searchWrap').hidden = true;
       resultsEl.innerHTML = '';
@@ -472,6 +518,11 @@ async function openQuiz() {
   }
   const pick = $('quizPick');
   pick.innerHTML = '';
+  const all = document.createElement('button');
+  all.textContent = 'شامل — من كل الأجهزة';
+  all.className = 'allquiz';
+  all.addEventListener('click', () => startQuiz('__all'));
+  pick.appendChild(all);
   catalog.systems.forEach((sys) => {
     if (!quizData[sys.id]) return;
     const b = document.createElement('button');
@@ -481,14 +532,29 @@ async function openQuiz() {
   });
 }
 
+function shuffle(list) {
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
 function startQuiz(systemId) {
   Q.system = systemId;
-  Q.list = (quizData[systemId] || []).slice();
+  if (systemId === '__all') {
+    const pool = [];
+    Object.keys(quizData).forEach((k) => { pool.push(...(quizData[k] || [])); });
+    Q.list = shuffle(pool).slice(0, 12);
+  } else {
+    Q.list = (quizData[systemId] || []).slice();
+  }
   Q.i = 0; Q.score = 0;
   $('quizPick').hidden = true;
   $('quizEnd').hidden = true;
   $('quizPlay').hidden = false;
-  $('quizTitle').textContent = systemAr(systemId);
+  $('quizTitle').textContent = systemId === '__all' ? 'اختبار شامل' : systemAr(systemId);
   renderQuestion();
 }
 
@@ -501,10 +567,12 @@ function renderQuestion() {
   $('quizNext').hidden = true;
   const opts = $('quizOpts');
   opts.innerHTML = '';
-  q.o.forEach((text, idx) => {
+  const order = shuffle(q.o.map((_, i) => i));
+  Q.right = order.indexOf(q.a);
+  order.forEach((origIdx, pos) => {
     const b = document.createElement('button');
-    b.textContent = text;
-    b.addEventListener('click', () => answer(idx, b));
+    b.textContent = q.o[origIdx];
+    b.addEventListener('click', () => answer(pos, b));
     opts.appendChild(b);
   });
 }
@@ -513,12 +581,13 @@ function answer(idx, btn) {
   const q = Q.list[Q.i];
   const btns = [...$('quizOpts').children];
   btns.forEach((b) => { b.disabled = true; });
-  if (idx === q.a) {
+  const right = Q.right;
+  if (idx === right) {
     btn.classList.add('ok');
     Q.score++;
   } else {
     btn.classList.add('no');
-    btns[q.a].classList.add('ok');
+    if (btns[right]) btns[right].classList.add('ok');
   }
   $('quizScore').textContent = `صح ${Q.score}`;
   $('quizWhy').textContent = q.why;
@@ -588,6 +657,7 @@ function loop() {
 (async function boot() {
   const res = await fetch('data/catalog.json');
   catalog = await res.json();
+  catalog.structures.forEach((s, i) => thumbIndex.set(s.id, i));
   half = catalog.half;
   catalog.structures.forEach((s) => structures.set(s.id, s));
 
