@@ -72,70 +72,38 @@
     </script>
     <div id="root"></div>
 
-    <style>
-      #oraiby-atlas-card{
-        position:fixed; inset-inline:10px; bottom:calc(10px + env(safe-area-inset-bottom,0px));
-        z-index:900; display:none; align-items:center; gap:12px; padding:12px 14px;
-        border-radius:18px; background:linear-gradient(135deg,#12325c 0%,#0a2342 100%);
-        border:1px solid rgba(240,215,155,.38); box-shadow:0 14px 34px rgba(0,0,0,.42);
-        font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif; direction:rtl; color:#fff;
-      }
-      #oraiby-atlas-card.is-on{display:flex}
-      #oraiby-atlas-card .oac-ico{flex:none;width:44px;height:44px;border-radius:13px;background:rgba(240,215,155,.14);
-        display:grid;place-items:center}
-      #oraiby-atlas-card .oac-ico svg{width:26px;height:26px;stroke:#f0d79b;fill:none;stroke-width:2;stroke-linecap:round}
-      #oraiby-atlas-card .oac-tx{flex:1;min-width:0}
-      #oraiby-atlas-card b{display:block;font-size:15px;font-weight:800;color:#f0d79b}
-      #oraiby-atlas-card small{display:block;font-size:11.5px;color:rgba(255,255,255,.78);margin-top:2px;line-height:1.45}
-      #oraiby-atlas-card a{flex:none;background:#f0d79b;color:#0a2342;text-decoration:none;font-weight:800;
-        font-size:13px;padding:9px 15px;border-radius:12px}
-      #oraiby-atlas-card button{position:absolute;top:6px;left:6px;width:24px;height:24px;border:0;border-radius:50%;
-        background:rgba(255,255,255,.14);color:#fff;font-size:15px;line-height:1;cursor:pointer}
-      body.oac-space{padding-bottom:92px}
-    </style>
-    <div id="oraiby-atlas-card" role="complementary" aria-label="أطلس الجسم">
-      <span class="oac-ico" aria-hidden="true">
-        <svg viewBox="0 0 32 32"><circle cx="16" cy="7" r="4"/><path d="M16 12v9M16 21l-4 7M16 21l4 7M9 15h14"/></svg>
-      </span>
-      <span class="oac-tx">
-        <b>أطلس الجسم</b>
-        <small>جسم الإنسان ثلاثي الأبعاد: دوّر، قرّب، واضغط على أي عضو تشوف شرحه.</small>
-      </span>
-      <a href="./atlas/">افتح</a>
-      <button type="button" aria-label="إغلاق">×</button>
-    </div>
     <script>
+      /* قسم «أطلس الجسم» في نافبار المنصة — بيتضاف على عناصر النافبار نفسها بكلاساتها */
       (function () {
-        var card = document.getElementById('oraiby-atlas-card');
-        if (!card) return;
-        function isHome() {
-          var p = location.pathname.replace(/index\.html$/, '');
-          return p === '/center-web/' || p === '/center-web' || p === '/' || p === '';
+        var ATLAS = '/center-web/atlas/';
+        function addOne(sel, cls, anchorSel) {
+          var host = document.querySelector(sel);
+          if (!host || host.querySelector('a[data-atlas].' + cls)) return;
+          var a = document.createElement('a');
+          a.className = cls;
+          a.href = ATLAS;
+          a.textContent = 'أطلس الجسم';
+          a.setAttribute('data-atlas', '1');
+          var anchor = anchorSel ? host.querySelector(anchorSel) : null;
+          if (anchor && anchor.parentNode === host) host.insertBefore(a, anchor.nextSibling);
+          else if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(a, anchor.nextSibling);
+          else host.appendChild(a);
         }
-        function paint() {
-          var dismissed = false;
-          try { dismissed = sessionStorage.getItem('oac-dismissed') === '1'; } catch (e) {}
-          if (isHome() && !dismissed) {
-            card.classList.add('is-on');
-            document.body.classList.add('oac-space');
-          } else {
-            card.classList.remove('is-on');
-            document.body.classList.remove('oac-space');
-          }
+        function add() {
+          addOne('.c-nav__panel--full', 'c-nav__item', 'a.c-nav__item[href="#/grades"]');
         }
-        card.querySelector('button').addEventListener('click', function () {
-          try { sessionStorage.setItem('oac-dismissed', '1'); } catch (e) {}
-          paint();
-        });
-        var lastPath = location.pathname;
-        setInterval(function () {
-          if (location.pathname !== lastPath) { lastPath = location.pathname; paint(); }
-        }, 700);
-        window.addEventListener('popstate', paint);
-        setTimeout(paint, 900);
-        paint();
+        add();
+        setTimeout(add, 800);
+        setTimeout(add, 2500);
+        document.addEventListener('DOMContentLoaded', add);
+        window.addEventListener('load', add);
+        try {
+          new MutationObserver(add).observe(document.body, { childList: true, subtree: true });
+        } catch (e) {}
       })();
     </script>
+
+  
 
   </body>
 </html>
