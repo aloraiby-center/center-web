@@ -115,8 +115,18 @@ async function loadSystem(id) {
   st.loading = true;
   showLoading(true);
   try {
-    const res = await fetch(`models/${id}.bin`);
-    const buf = await res.arrayBuffer();
+    // models ship gzipped too (about 25% smaller); fall back to the plain file
+    let buf = null;
+    if (typeof DecompressionStream === 'function') {
+      try {
+        const gz = await fetch(`models/${id}.bin.gz`);
+        if (gz.ok) buf = await new Response(gz.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+      } catch (e) { buf = null; }
+    }
+    if (!buf) {
+      const res = await fetch(`models/${id}.bin`);
+      buf = await res.arrayBuffer();
+    }
     const dv = new DataView(buf);
     const hlen = dv.getUint16(0, true);
     const header = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 2, hlen)));
@@ -470,7 +480,7 @@ const resultsEl = $('results');
 $('btnSearch').addEventListener('click', () => {
   const w = $('searchWrap');
   w.hidden = !w.hidden;
-  if (!w.hidden) { searchInput.focus(); hideHint(); }
+  if (!w.hidden) { searchInput.focus(); hideHint(); renderResults(''); }
 });
 $('searchClose').addEventListener('click', () => {
   $('searchWrap').hidden = true;
@@ -478,13 +488,15 @@ $('searchClose').addEventListener('click', () => {
   searchInput.value = '';
 });
 
-searchInput.addEventListener('input', () => {
-  const q = norm(searchInput.value);
+searchInput.addEventListener('input', () => renderResults(searchInput.value));
+
+function renderResults(raw) {
+  const q = norm(raw);
   resultsEl.innerHTML = '';
-  if (q.length < 1) return;
-  const hits = catalog.structures.filter(
-    (s) => norm(s.ar).includes(q) || norm(s.en).includes(q)
-  ).slice(0, 8);
+  // with no query, show every organ so students can browse the whole atlas
+  const hits = q.length < 1
+    ? catalog.structures
+    : catalog.structures.filter((s) => norm(s.ar).includes(q) || norm(s.en).includes(q)).slice(0, 12);
   for (const s of hits) {
     const li = document.createElement('li');
     li.innerHTML = '<span class="rthumb" aria-hidden="true"></span><b>' + s.ar + '</b><small>' + s.en + '</small>';
@@ -502,7 +514,7 @@ searchInput.addEventListener('input', () => {
     });
     resultsEl.appendChild(li);
   }
-});
+}
 
 function focusOn(s) {
   const c = s._center;
