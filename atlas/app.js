@@ -290,8 +290,20 @@ function select(id) {
     lessonA.href = CENTER + '#/lesson/' + les.slug;
     lessonA.textContent = 'شرح الدرس: ' + les.ar + ' ←';
     lessonA.hidden = false;
+    let note = document.getElementById('cardGuestNote');
+    if (!note) {
+      note = document.createElement('p');
+      note.id = 'cardGuestNote';
+      note.style.cssText = 'font-size:11px;line-height:1.5;color:#9fb0c4;margin-top:6px;padding:0';
+      note.textContent = 'لو ظهرت صفحة تسجيل دخول: اختار «تصفح المنصة كزائر من غير حساب».';
+      const foot = lessonA.closest('.cardfoot') || lessonA;
+      foot.insertAdjacentElement('afterend', note);
+    }
+    note.hidden = false;
   } else {
     lessonA.hidden = true;
+    const n = document.getElementById('cardGuestNote');
+    if (n) n.hidden = true;
   }
   $('card').hidden = false;
   needsRender = true;
