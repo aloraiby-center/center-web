@@ -323,7 +323,7 @@ const systemAr = (sid) => (catalog.systems.find((s) => s.id === sid) || {}).ar |
 /* ------------------------------------------------------------------ *
  *  صور الأعضاء: شيت صور واحد (اتعمل من نفس الموديلات) بيتقص بالموضع
  * ------------------------------------------------------------------ */
-const THUMB = { cols: 8, rows: 9, url: 'img/organs.webp' };
+const THUMB = { cols: 8, rows: 10, url: 'img/organs.webp' };
 const thumbIndex = new Map();
 
 function ensureThumbStyles() {
