@@ -1,0 +1,150 @@
+{
+ "note": "Derived from Z-Anatomy / muscle.fyi body.glb, CC BY-SA 4.0",
+ "source": "https://muscle.fyi/model/body.glb",
+ "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+ "changes": "subset of 23 muscles, mesh repair + quadric decimation, placed in the BodyParts3D frame",
+ "files": [
+  "../models/muscles.bin",
+  "../models/muscles.bin.gz"
+ ],
+ "muscles": [
+  {
+   "id": "masseter",
+   "en": "Masseter",
+   "source_id": "Z-Anatomy",
+   "tris": 1200
+  },
+  {
+   "id": "temporalis",
+   "en": "Temporalis",
+   "source_id": "Z-Anatomy",
+   "tris": 1228
+  },
+  {
+   "id": "sternocleidomastoid",
+   "en": "Sternocleidomastoid",
+   "source_id": "Z-Anatomy",
+   "tris": 1398
+  },
+  {
+   "id": "deltoid",
+   "en": "Deltoid",
+   "source_id": "Z-Anatomy",
+   "tris": 1600
+  },
+  {
+   "id": "biceps_brachii",
+   "en": "Biceps brachii",
+   "source_id": "Z-Anatomy",
+   "tris": 1600
+  },
+  {
+   "id": "triceps_brachii",
+   "en": "Triceps brachii",
+   "source_id": "Z-Anatomy",
+   "tris": 1598
+  },
+  {
+   "id": "brachioradialis",
+   "en": "Brachioradialis",
+   "source_id": "Z-Anatomy",
+   "tris": 1400
+  },
+  {
+   "id": "pectoralis_major",
+   "en": "Pectoralis major",
+   "source_id": "Z-Anatomy",
+   "tris": 1800
+  },
+  {
+   "id": "serratus_anterior",
+   "en": "Serratus anterior",
+   "source_id": "Z-Anatomy",
+   "tris": 1599
+  },
+  {
+   "id": "latissimus_dorsi",
+   "en": "Latissimus dorsi",
+   "source_id": "Z-Anatomy",
+   "tris": 1799
+  },
+  {
+   "id": "trapezius",
+   "en": "Trapezius",
+   "source_id": "Z-Anatomy",
+   "tris": 1800
+  },
+  {
+   "id": "rectus_abdominis",
+   "en": "Rectus abdominis",
+   "source_id": "Z-Anatomy",
+   "tris": 1799
+  },
+  {
+   "id": "external_oblique",
+   "en": "External oblique",
+   "source_id": "Z-Anatomy",
+   "tris": 1600
+  },
+  {
+   "id": "transversus_abdominis",
+   "en": "Transversus abdominis",
+   "source_id": "Z-Anatomy",
+   "tris": 1600
+  },
+  {
+   "id": "diaphragm",
+   "en": "Diaphragm",
+   "source_id": "Z-Anatomy",
+   "tris": 1800
+  },
+  {
+   "id": "psoas_major",
+   "en": "Psoas major",
+   "source_id": "Z-Anatomy",
+   "tris": 1600
+  },
+  {
+   "id": "gluteus_maximus",
+   "en": "Gluteus maximus",
+   "source_id": "Z-Anatomy",
+   "tris": 1799
+  },
+  {
+   "id": "gluteus_medius",
+   "en": "Gluteus medius",
+   "source_id": "Z-Anatomy",
+   "tris": 1599
+  },
+  {
+   "id": "rectus_femoris",
+   "en": "Rectus femoris",
+   "source_id": "Z-Anatomy",
+   "tris": 1599
+  },
+  {
+   "id": "biceps_femoris",
+   "en": "Biceps femoris",
+   "source_id": "Z-Anatomy",
+   "tris": 1600
+  },
+  {
+   "id": "gastrocnemius",
+   "en": "Gastrocnemius",
+   "source_id": "Z-Anatomy",
+   "tris": 1600
+  },
+  {
+   "id": "soleus",
+   "en": "Soleus",
+   "source_id": "Z-Anatomy",
+   "tris": 1400
+  },
+  {
+   "id": "tibialis_anterior",
+   "en": "Tibialis anterior",
+   "source_id": "Z-Anatomy",
+   "tris": 1400
+  }
+ ]
+}
