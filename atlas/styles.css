@@ -98,6 +98,16 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 }
 .card[hidden]{display:none}
 @keyframes up{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+
+/* short screens (small phones in landscape or 640px-tall phones): keep the body visible */
+@media (max-height:700px){
+  .card{max-height:56vh;overflow-y:auto;padding:12px 13px 10px}
+  .cardthumb{width:74px!important;height:74px!important;top:38px!important;left:11px!important}
+  .card h2,#cardAr,#cardEn,#cardDesc{padding-left:88px!important}
+  .card h2{font-size:19px}
+  .card p{margin-top:7px;font-size:13.5px;line-height:1.5}
+}
+
 .card h2{font-size:21px;font-weight:700;padding-left:34px}
 .card .en{color:var(--ink2);font-size:12.5px;margin-top:3px;direction:ltr;text-align:right}
 .card p{margin-top:9px;font-size:14.5px;line-height:1.62;color:#d7e2ee}
