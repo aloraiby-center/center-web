@@ -1,7 +1,7 @@
 /* أطلس الجسم — service worker
    الشبكة الأول للصفحة والسكربتات (عشان أي تحديث يبان فورًا)،
    والكاش الأول للموديلات والمكتبة (عشان تشتغل أوفلاين بسرعة). */
-const CACHE = 'atlas-v10';
+const CACHE = 'atlas-v11';
 const SHELL = [
   './', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'icon.svg',
   'vendor/three.module.min.js', 'data/catalog.json', 'data/quiz.json',
