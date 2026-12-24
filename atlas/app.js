@@ -213,12 +213,25 @@ function pick(cx, cy) {
   select(null);
 }
 
+function resetFade() {
+  for (const st of systemState.values()) {
+    if (!st.group) continue;
+    for (const mm of st.meshes) {
+      if (structures.get(mm.userData.id).system === 'skeleton') continue;
+      mm.material.opacity = 1;
+      mm.material.depthWrite = true;
+      mm.material.needsUpdate = true;
+    }
+  }
+}
+
 function select(id) {
   if (selected === id) return;
   if (selected) {
     const m = meshOf(selected);
     if (m) m.material.emissive.setHex(0x000000);
   }
+  resetFade();
   selected = id;
   if (!id) {
     $('card').hidden = true;
@@ -232,6 +245,17 @@ function select(id) {
   const meta = structures.get(id);
   const m = meshOf(id);
   if (m) { m.material.emissive.copy(m.material.color).multiplyScalar(0.45); m.material.needsUpdate = true; }
+  // an organ inside another organ (a valve inside the heart, the lens inside the eye):
+  // fade its neighbours in the same system so the student can see it
+  const sib = systemState.get(meta.system);
+  if (sib && sib.group && meta.system !== 'skeleton') {
+    for (const b of sib.meshes) {
+      if (b.userData.id === id) continue;
+      b.material.opacity = 0.3;
+      b.material.depthWrite = false;
+      b.material.needsUpdate = true;
+    }
+  }
   // an organ inside the body: let the bones go see-through so it is visible
   const inside = meta.system !== 'skeleton';
   const sk = systemState.get('skeleton');
