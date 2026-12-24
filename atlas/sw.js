@@ -1,11 +1,11 @@
 /* أطلس الجسم — service worker
    الشبكة الأول للصفحة والسكربتات (عشان أي تحديث يبان فورًا)،
    والكاش الأول للموديلات والمكتبة (عشان تشتغل أوفلاين بسرعة). */
-const CACHE = 'atlas-v28';
+const CACHE = 'atlas-v29';
 const SHELL = [
   './', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'icon.svg',
   'vendor/three.module.min.js', 'data/catalog.json', 'data/quiz.json',
-  'img/organs.webp', 'models/skeleton.bin.gz', 'models/circulatory.bin.gz', 'models/respiratory.bin.gz', 'models/digestive.bin.gz'
+  'img/organs.webp', 'models/skeleton.bin.gz', 'models/circulatory.bin.gz', 'models/respiratory.bin.gz', 'models/digestive.bin.gz', 'models/muscles.bin.gz'
 ];
 const NET_FIRST = /\/(index\.html|app\.js|styles\.css|sw\.js|manifest\.webmanifest|data\/.*\.json)$|\/$/;
 
